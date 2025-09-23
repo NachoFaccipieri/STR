@@ -40,7 +40,7 @@ void actDis (unsigned int valorADC){
 	unsigned int valorDig;
 
 	//Se almacenan los dígitos más significativos
-	valorDig = (valorADC>>8) & 0xFF;
+	valorDig = (valorADC) & 0xFF;
 	//Se muestran los bits
 	PORTB = valorDig;
 
@@ -52,7 +52,7 @@ void actDis (unsigned int valorADC){
 	//Estabilidad
 	__delay_ms(1);
 
-	valorDig = (valorADC) & 0xFF;
+	valorDig = (valorADC>>8) & 0xFF;
 	PORTB=valorDig;
 
 	//Misma lógica para el segundo Latch

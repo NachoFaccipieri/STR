@@ -1,5 +1,5 @@
 #include <htc.h>
-#define _XTAL_FREQ 4000000
+#define _XTAL_FREQ 1000000
 
 int volatile flagTimer = 0;
 
@@ -23,11 +23,12 @@ int main(void){
 
 	while(1){
 		if(RA0 == 0 || RA1 == 0){
+			RB4 = !RB4;
 			while(1){
-				if(flagTimer){
-					RB4 = !RB4;
-					RB5 = !RB5;
-					flagTimer = 0;
+				if(flagTimer){ 
+				  RB5 = !RB5;
+				  RB4 = !RB4;
+				  flagTimer = 0;
 				}
 			}
 		}
